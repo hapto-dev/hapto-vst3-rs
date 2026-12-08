@@ -223,6 +223,18 @@ impl<'a> Cursor<'a> {
         }
     }
 
+    pub fn definition(&self) -> Option<Cursor<'a>> {
+        unsafe {
+            let definition = clang_getCursorDefinition(self.cursor);
+
+            if clang_Cursor_isNull(definition) != 0 {
+                None
+            } else {
+                Some(Cursor::from_raw(definition))
+            }
+        }
+    }
+
     pub fn type_(&self) -> Option<Type<'a>> {
         let type_ = unsafe { clang_getCursorType(self.cursor) };
         if type_.kind == CXType_Invalid {

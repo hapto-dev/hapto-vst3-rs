@@ -403,7 +403,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_record(&mut self, record: clang::Type) -> Result<Record, Box<dyn Error>> {
-        let decl = record.declaration();
+        let decl = record_definition(record)?;
         let name = decl.name().to_str().unwrap().to_string();
         let kind = match decl.kind() {
             CursorKind::StructDecl | CursorKind::ClassDecl => RecordKind::Struct,
@@ -496,7 +496,7 @@ impl<'a> Parser<'a> {
 
         decl.visit_children(|cursor| -> Result<(), Box<dyn Error>> {
             if cursor.kind() == CursorKind::CxxBaseSpecifier {
-                let decl = cursor.type_().unwrap().declaration();
+                let decl = record_definition(cursor.type_().unwrap())?;
 
                 let name = decl.name();
                 let transitive_bases = self.collect_bases(&decl)?;
@@ -628,4 +628,14 @@ impl<'a> Parser<'a> {
 
         result
     }
+}
+
+/// Returns the cursor for a record type's definition.
+///
+/// With libclang 22, a record type's declaration can be an earlier forward declaration, which has
+/// no fields, methods or bases, so a record is always read from its definition.
+fn record_definition(record: clang::Type) -> Result<Cursor, Box<dyn Error>> {
+    let decl = record.declaration();
+    decl.definition()
+        .ok_or_else(|| format!("{} has no definition", decl.name().to_str().unwrap()).into())
 }

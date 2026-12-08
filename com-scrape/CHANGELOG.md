@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Records and their base classes are read from their definitions. With
+  libclang 22, a record type's declaration can be a forward declaration, so the
+  generator wrote empty structs and interfaces with no methods.
+
 ## 0.3.0
 
 - `constant_parser` callback now takes `&[&str]` instead of `&[String]` and is expected to output only an expression rather than a full constant definition (i.e., for `const X: T = E;`, the callback should return only `"E"`).
