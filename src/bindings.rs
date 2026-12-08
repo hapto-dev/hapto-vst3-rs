@@ -4810,6 +4810,18 @@ pub mod Steinberg {
             pub const kCustomStart: NoteExpressionTypeIDs = 100000;
             pub const kExpressionTypeID: NoteExpressionTypeIDs = 4;
             pub const kInvalidTypeID: NoteExpressionTypeIDs = 4294967295;
+            pub const kMidi2AssignablePerNoteControllerEnd: NoteExpressionTypeIDs = 201255;
+            pub const kMidi2AssignablePerNoteControllerStart: NoteExpressionTypeIDs = 201000;
+            pub const kMidi2NoteOffAttributeEnd: NoteExpressionTypeIDs = 204255;
+            pub const kMidi2NoteOffAttributeStart: NoteExpressionTypeIDs = 204000;
+            pub const kMidi2NoteOffOrchestralArticulation: NoteExpressionTypeIDs = 204016;
+            pub const kMidi2NoteOnAttributeEnd: NoteExpressionTypeIDs = 203255;
+            pub const kMidi2NoteOnAttributeStart: NoteExpressionTypeIDs = 203000;
+            pub const kMidi2NoteOnOrchestralArticulationEnd: NoteExpressionTypeIDs = 203031;
+            pub const kMidi2NoteOnOrchestralArticulationStart: NoteExpressionTypeIDs = 203016;
+            pub const kMidi2RegisteredPerNoteControllerEnd: NoteExpressionTypeIDs = 202255;
+            pub const kMidi2RegisteredPerNoteControllerPlayingPosition: NoteExpressionTypeIDs = 202012;
+            pub const kMidi2RegisteredPerNoteControllerStart: NoteExpressionTypeIDs = 202000;
             pub const kPanTypeID: NoteExpressionTypeIDs = 1;
             pub const kPhonemeTypeID: NoteExpressionTypeIDs = 7;
             pub const kTextTypeID: NoteExpressionTypeIDs = 6;
@@ -4881,6 +4893,13 @@ pub mod Steinberg {
         pub type TChar = char16;
         pub type TQuarterNotes = f64;
         pub type TSamples = int64;
+        pub type TransportPositionType = int32;
+        pub mod TransportPositionType_ {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const QuarterNotes: TransportPositionType = 1;
+            pub const Samples: TransportPositionType = 0;
+        }
         pub type UnitID = int32;
         pub type ePrefetchableSupport = crate::support::DefaultEnumType;
         pub mod ePrefetchableSupport_ {
@@ -12777,6 +12796,173 @@ pub mod Steinberg {
                 vtbl: &Self::make_vtbl::<C, W, OFFSET>(),
             };
         }
+        mod __ITransportControl_wrapper {
+            #[allow(unused_imports)]
+            use super::*;
+            #[allow(unused_imports)]
+            use super::ITransportControl_::*;
+            #[repr(C)]
+            #[derive(Copy, Clone)]
+            pub struct ITransportControl {
+                pub vtbl: *const ITransportControlVtbl,
+            }
+            unsafe impl Send for ITransportControl {}
+            unsafe impl Sync for ITransportControl {}
+            unsafe impl ::com_scrape_types::Inherits<FUnknown> for ITransportControl {}
+            impl ::com_scrape_types::Unknown for ITransportControl {
+                #[inline]
+                unsafe fn query_interface(this: *mut Self, iid: &::com_scrape_types::Guid) -> Option<*mut ::std::ffi::c_void> {
+                    crate::support::FUnknown_query_interface(this as *mut ::std::ffi::c_void, iid)
+                }
+                #[inline]
+                unsafe fn add_ref(this: *mut Self) -> usize {
+                    crate::support::FUnknown_add_ref(this as *mut ::std::ffi::c_void)
+                }
+                #[inline]
+                unsafe fn release(this: *mut Self) -> usize {
+                    crate::support::FUnknown_release(this as *mut ::std::ffi::c_void)
+                }
+            }
+            unsafe impl ::com_scrape_types::Interface for ITransportControl {
+                type Vtbl = ITransportControlVtbl;
+                const IID: ::com_scrape_types::Guid = crate::support::tuid_as_guid(ITransportControl_iid);
+                #[inline]
+                fn inherits(iid: &::com_scrape_types::Guid) -> bool {
+                    iid == &Self::IID || FUnknown::inherits(iid)
+                }
+            }
+            #[repr(C)]
+            #[derive(Copy, Clone)]
+            pub struct ITransportControlVtbl {
+                pub base: FUnknownVtbl,
+                pub requestAction: unsafe extern "system" fn(
+                    this: *mut ITransportControl,
+                    action: int32,
+                    position: *mut TransportPosition,
+                ) -> tresult,
+                pub isActionSupported: unsafe extern "system" fn(
+                    this: *mut ITransportControl,
+                    action: int32,
+                ) -> tresult,
+            }
+            pub trait ITransportControlTrait {
+                unsafe fn requestAction(
+                    &self,
+                    action: int32,
+                    position: *mut TransportPosition,
+                ) -> tresult;
+                unsafe fn isActionSupported(
+                    &self,
+                    action: int32,
+                ) -> tresult;
+            }
+            impl<P> ITransportControlTrait for P
+            where
+                P: ::com_scrape_types::SmartPtr,
+                P::Target: ::com_scrape_types::Inherits<ITransportControl>,
+            {
+                #[inline]
+                unsafe fn requestAction(
+                    &self,
+                    action: int32,
+                    position: *mut TransportPosition,
+                ) -> tresult {
+                    let ptr = self.ptr() as *mut ITransportControl;
+                    ((*(*ptr).vtbl).requestAction)(
+                        ptr,
+                        action,
+                        position,
+                    )
+                }
+                #[inline]
+                unsafe fn isActionSupported(
+                    &self,
+                    action: int32,
+                ) -> tresult {
+                    let ptr = self.ptr() as *mut ITransportControl;
+                    ((*(*ptr).vtbl).isActionSupported)(
+                        ptr,
+                        action,
+                    )
+                }
+            }
+            impl ITransportControl {
+                const fn make_vtbl<C, W, const OFFSET: isize>() -> ITransportControlVtbl
+                where
+                    C: ITransportControlTrait + ::com_scrape_types::Class,
+                    W: ::com_scrape_types::Wrapper<C>,
+                {
+                    unsafe extern "system" fn requestAction<C, W, const OFFSET: isize>(
+                        this: *mut ITransportControl,
+                        action: int32,
+                        position: *mut TransportPosition,
+                    ) -> tresult
+                    where
+                        C: ITransportControlTrait + ::com_scrape_types::Class,
+                        W: ::com_scrape_types::Wrapper<C>,
+                    {
+                        let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
+                        let ptr = <W as ::com_scrape_types::Wrapper<C>>::data_from_header(header_ptr);
+                        (*ptr).requestAction(
+                            action,
+                            position,
+                        )
+                    }
+                    unsafe extern "system" fn isActionSupported<C, W, const OFFSET: isize>(
+                        this: *mut ITransportControl,
+                        action: int32,
+                    ) -> tresult
+                    where
+                        C: ITransportControlTrait + ::com_scrape_types::Class,
+                        W: ::com_scrape_types::Wrapper<C>,
+                    {
+                        let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
+                        let ptr = <W as ::com_scrape_types::Wrapper<C>>::data_from_header(header_ptr);
+                        (*ptr).isActionSupported(
+                            action,
+                        )
+                    }
+                    ITransportControlVtbl {
+                        base: FUnknown::make_vtbl::<C, W, OFFSET>(),
+                        requestAction: requestAction::<C, W, OFFSET>,
+                        isActionSupported: isActionSupported::<C, W, OFFSET>,
+                    }
+                }
+            }
+            unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for ITransportControl
+            where
+                C: ITransportControlTrait + ::com_scrape_types::Class,
+                W: ::com_scrape_types::Wrapper<C>,
+            {
+                const OBJ: Self = ITransportControl {
+                    vtbl: &Self::make_vtbl::<C, W, OFFSET>(),
+                };
+            }
+        }
+        pub use __ITransportControl_wrapper::*;
+        pub mod ITransportControl_ {
+            #[allow(unused_imports)]
+            use super::*;
+            pub type Action = int32;
+            pub mod Action_ {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const CycleOff: Action = 13;
+                pub const CycleOn: Action = 12;
+                pub const Locate: Action = 0;
+                pub const LocateAndPlaybackStart: Action = 3;
+                pub const LocateAndRecordOnPlaybackStart: Action = 6;
+                pub const PlaybackStart: Action = 1;
+                pub const PlaybackStop: Action = 2;
+                pub const PlaybackStopAndLocate: Action = 4;
+                pub const RecordOff: Action = 7;
+                pub const RecordOffPlaybackStop: Action = 8;
+                pub const RecordOffPlaybackStopAndLocate: Action = 9;
+                pub const RecordOnPlaybackStart: Action = 5;
+                pub const SetCycleEnd: Action = 11;
+                pub const SetCycleStart: Action = 10;
+            }
+        }
         #[repr(C)]
         #[derive(Copy, Clone)]
         pub struct IUnitData {
@@ -14046,10 +14232,8 @@ pub mod Steinberg {
         #[repr(C)]
         #[derive(Copy, Clone)]
         pub struct Midi2Controller {
-            pub bank: uint8,
-            pub registered: TBool,
-            pub index: uint8,
-            pub reserved: TBool,
+            pub byte1: uint8,
+            pub byte2: uint8,
         }
         unsafe impl Send for Midi2Controller {}
         unsafe impl Sync for Midi2Controller {}
@@ -14361,6 +14545,22 @@ pub mod Steinberg {
         unsafe impl Sync for ScaleEvent {}
         #[repr(C)]
         #[derive(Copy, Clone)]
+        pub struct TransportPosition {
+            pub r#type: TransportPositionType,
+            pub __field0: TransportPosition__type0,
+        }
+        unsafe impl Send for TransportPosition {}
+        unsafe impl Sync for TransportPosition {}
+        #[repr(C)]
+        #[derive(Copy, Clone)]
+        pub union TransportPosition__type0 {
+            pub samples: TSamples,
+            pub quarterNotes: TQuarterNotes,
+        }
+        unsafe impl Send for TransportPosition__type0 {}
+        unsafe impl Sync for TransportPosition__type0 {}
+        #[repr(C)]
+        #[derive(Copy, Clone)]
         pub struct UnitInfo {
             pub id: UnitID,
             pub parentUnitId: UnitID,
@@ -14411,6 +14611,7 @@ pub mod Steinberg {
         pub const IProgress_iid: TUID = crate::support::uid(0x00C9DC5B, 0x9D904254, 0x91A388C8, 0xB4E91B69);
         pub const IRemapParamID_iid: TUID = crate::support::uid(0x2B88021E, 0x6286B646, 0xB49DF76A, 0x5663061C);
         pub const IStreamAttributes_iid: TUID = crate::support::uid(0xD6CE2FFC, 0xEFAF4B8C, 0x9E74F1BB, 0x12DA44B4);
+        pub const ITransportControl_iid: TUID = crate::support::uid(0xD752F52D, 0x004348A0, 0xB431B045, 0xF0DCA49C);
         pub const IUnitData_iid: TUID = crate::support::uid(0x6C389611, 0xD391455D, 0xB870B833, 0x94A0EFDD);
         pub const IUnitHandler2_iid: TUID = crate::support::uid(0xF89F8CDF, 0x699E4BA5, 0x96AAC9A4, 0x81452B01);
         pub const IUnitHandler_iid: TUID = crate::support::uid(0x4B5147F8, 0x4654486B, 0x8DAB30BA, 0x163A3C56);
@@ -14422,11 +14623,11 @@ pub mod Steinberg {
         pub const IXmlRepresentationController_iid: TUID = crate::support::uid(0xA81A0471, 0x48C34DC4, 0xAC30C9E1, 0x3C8393D5);
         pub const InvalidDataExchangeBlockID: DataExchangeBlockID = 2147483647;
         pub const InvalidDataExchangeQueueID: DataExchangeQueueID = 2147483647;
-        pub const SDKVersion: uint32 = 198656;
+        pub const SDKVersion: uint32 = 198657;
         pub const SDKVersionMajor: uint32 = 3;
         pub const SDKVersionMinor: uint32 = 8;
-        pub const SDKVersionString: FIDString = b"VST 3.8.0\0".as_ptr() as *const ::std::ffi::c_char;
-        pub const SDKVersionSub: uint32 = 0;
+        pub const SDKVersionString: FIDString = b"VST 3.8.1\0".as_ptr() as *const ::std::ffi::c_char;
+        pub const SDKVersionSub: uint32 = 1;
         pub const SDKVersion_3_0_0: uint32 = 196608;
         pub const SDKVersion_3_1_0: uint32 = 196864;
         pub const SDKVersion_3_5_0: uint32 = 197888;
@@ -14529,6 +14730,8 @@ pub mod Steinberg {
         pub const kSpeakerTrr: Speaker = 131072;
         pub const kSpeakerTsl: Speaker = 16777216;
         pub const kSpeakerTsr: Speaker = 33554432;
+        pub const kStepCountContinuous: int32 = 0;
+        pub const kStepCountToggle: int32 = 1;
         pub mod Attributes {
             #[allow(unused_imports)]
             use super::*;
@@ -14721,6 +14924,7 @@ pub mod Steinberg {
             pub const kPanPosCenterY: CString = b"PanPosCenterY\0".as_ptr() as *const ::std::ffi::c_char;
             pub const kPanPosCenterZ: CString = b"PanPosCenterZ\0".as_ptr() as *const ::std::ffi::c_char;
             pub const kRandomize: CString = b"Randomize\0".as_ptr() as *const ::std::ffi::c_char;
+            pub const kRandomizeAroundCurrent: CString = b"RandomizeAroundCurrent\0".as_ptr() as *const ::std::ffi::c_char;
         }
         pub mod LayerType {
             #[allow(unused_imports)]
@@ -15024,6 +15228,191 @@ pub mod Steinberg {
             pub const kWorldEthnicNorthAmerica: CString = b"World/Ethnic|North America\0".as_ptr() as *const ::std::ffi::c_char;
             pub const kWorldEthnicScandinavia: CString = b"World/Ethnic|Scandinavia\0".as_ptr() as *const ::std::ffi::c_char;
             pub const kWorldEthnicSouthAmerica: CString = b"World/Ethnic|South America\0".as_ptr() as *const ::std::ffi::c_char;
+        }
+        pub mod NoteOnOrchestralArticulation {
+            #[allow(unused_imports)]
+            use super::*;
+            mod __ClassificationVariations_wrapper {
+                #[allow(unused_imports)]
+                use super::*;
+                #[allow(unused_imports)]
+                use super::ClassificationVariations_::*;
+                #[repr(C)]
+                #[derive(Copy, Clone)]
+                pub struct ClassificationVariations {
+                    pub classification: [Variations; 17],
+                }
+                unsafe impl Send for ClassificationVariations {}
+                unsafe impl Sync for ClassificationVariations {}
+            }
+            pub use __ClassificationVariations_wrapper::*;
+            pub mod ClassificationVariations_ {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const kNumClassifications: crate::support::DefaultEnumType = 17;
+            }
+            mod __IInfo_wrapper {
+                #[allow(unused_imports)]
+                use super::*;
+                #[allow(unused_imports)]
+                use super::IInfo_::*;
+                #[repr(C)]
+                #[derive(Copy, Clone)]
+                pub struct IInfo {
+                    pub vtbl: *const IInfoVtbl,
+                }
+                unsafe impl Send for IInfo {}
+                unsafe impl Sync for IInfo {}
+                unsafe impl ::com_scrape_types::Inherits<FUnknown> for IInfo {}
+                impl ::com_scrape_types::Unknown for IInfo {
+                    #[inline]
+                    unsafe fn query_interface(this: *mut Self, iid: &::com_scrape_types::Guid) -> Option<*mut ::std::ffi::c_void> {
+                        crate::support::FUnknown_query_interface(this as *mut ::std::ffi::c_void, iid)
+                    }
+                    #[inline]
+                    unsafe fn add_ref(this: *mut Self) -> usize {
+                        crate::support::FUnknown_add_ref(this as *mut ::std::ffi::c_void)
+                    }
+                    #[inline]
+                    unsafe fn release(this: *mut Self) -> usize {
+                        crate::support::FUnknown_release(this as *mut ::std::ffi::c_void)
+                    }
+                }
+                unsafe impl ::com_scrape_types::Interface for IInfo {
+                    type Vtbl = IInfoVtbl;
+                    const IID: ::com_scrape_types::Guid = crate::support::tuid_as_guid(IInfo_iid);
+                    #[inline]
+                    fn inherits(iid: &::com_scrape_types::Guid) -> bool {
+                        iid == &Self::IID || FUnknown::inherits(iid)
+                    }
+                }
+                #[repr(C)]
+                #[derive(Copy, Clone)]
+                pub struct IInfoVtbl {
+                    pub base: FUnknownVtbl,
+                    pub getVariationsInfo: unsafe extern "system" fn(
+                        this: *mut IInfo,
+                        busIndex: int32,
+                        channel: int16,
+                        info: *mut ClassificationVariations,
+                    ) -> tresult,
+                }
+                pub trait IInfoTrait {
+                    unsafe fn getVariationsInfo(
+                        &self,
+                        busIndex: int32,
+                        channel: int16,
+                        info: *mut ClassificationVariations,
+                    ) -> tresult;
+                }
+                impl<P> IInfoTrait for P
+                where
+                    P: ::com_scrape_types::SmartPtr,
+                    P::Target: ::com_scrape_types::Inherits<IInfo>,
+                {
+                    #[inline]
+                    unsafe fn getVariationsInfo(
+                        &self,
+                        busIndex: int32,
+                        channel: int16,
+                        info: *mut ClassificationVariations,
+                    ) -> tresult {
+                        let ptr = self.ptr() as *mut IInfo;
+                        ((*(*ptr).vtbl).getVariationsInfo)(
+                            ptr,
+                            busIndex,
+                            channel,
+                            info,
+                        )
+                    }
+                }
+                impl IInfo {
+                    const fn make_vtbl<C, W, const OFFSET: isize>() -> IInfoVtbl
+                    where
+                        C: IInfoTrait + ::com_scrape_types::Class,
+                        W: ::com_scrape_types::Wrapper<C>,
+                    {
+                        unsafe extern "system" fn getVariationsInfo<C, W, const OFFSET: isize>(
+                            this: *mut IInfo,
+                            busIndex: int32,
+                            channel: int16,
+                            info: *mut ClassificationVariations,
+                        ) -> tresult
+                        where
+                            C: IInfoTrait + ::com_scrape_types::Class,
+                            W: ::com_scrape_types::Wrapper<C>,
+                        {
+                            let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
+                            let ptr = <W as ::com_scrape_types::Wrapper<C>>::data_from_header(header_ptr);
+                            (*ptr).getVariationsInfo(
+                                busIndex,
+                                channel,
+                                info,
+                            )
+                        }
+                        IInfoVtbl {
+                            base: FUnknown::make_vtbl::<C, W, OFFSET>(),
+                            getVariationsInfo: getVariationsInfo::<C, W, OFFSET>,
+                        }
+                    }
+                }
+                unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IInfo
+                where
+                    C: IInfoTrait + ::com_scrape_types::Class,
+                    W: ::com_scrape_types::Wrapper<C>,
+                {
+                    const OBJ: Self = IInfo {
+                        vtbl: &Self::make_vtbl::<C, W, OFFSET>(),
+                    };
+                }
+            }
+            pub use __IInfo_wrapper::*;
+            pub mod IInfo_ {
+                #[allow(unused_imports)]
+                use super::*;
+                pub type Classification = uint32;
+                pub mod Classification_ {
+                    #[allow(unused_imports)]
+                    use super::*;
+                    pub const kAdditionalColors: Classification = 4;
+                    pub const kCoreSoundSustainAndStrikes: Classification = 0;
+                    pub const kCustomNoteOn1: Classification = 10;
+                    pub const kCustomNoteOn2: Classification = 11;
+                    pub const kCustomNoteOn3: Classification = 12;
+                    pub const kCustomNoteOn4: Classification = 13;
+                    pub const kCustomNoteOn5: Classification = 14;
+                    pub const kCustomNoteOn6: Classification = 15;
+                    pub const kEffectsAndNoises: Classification = 7;
+                    pub const kIntervallicTrills: Classification = 3;
+                    pub const kPitchAndDynamicGestures: Classification = 5;
+                    pub const kReserved1: Classification = 8;
+                    pub const kReserved2: Classification = 9;
+                    pub const kReserved3: Classification = 16;
+                    pub const kSameNoteTrillsRepeats: Classification = 2;
+                    pub const kScalesRunsAndArpeggios: Classification = 6;
+                    pub const kStaccatosAndShorts: Classification = 1;
+                }
+            }
+            mod __Variations_wrapper {
+                #[allow(unused_imports)]
+                use super::*;
+                #[allow(unused_imports)]
+                use super::Variations_::*;
+                #[repr(C)]
+                #[derive(Copy, Clone)]
+                pub struct Variations {
+                    pub variation: [uint8; 16],
+                }
+                unsafe impl Send for Variations {}
+                unsafe impl Sync for Variations {}
+            }
+            pub use __Variations_wrapper::*;
+            pub mod Variations_ {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const kNumSubClasses: crate::support::DefaultEnumType = 16;
+            }
+            pub const IInfo_iid: TUID = crate::support::uid(0x7D34A9B4, 0x89CA45F4, 0x9284A9FD, 0x4DD9C906);
         }
         pub mod PlugType {
             #[allow(unused_imports)]

@@ -5,7 +5,17 @@
 - The crate is now `hapto-vst3`, maintained by Hapto in
   [hapto-dev/hapto-vst3-rs](https://github.com/hapto-dev/hapto-vst3-rs). Its
   API is the same as `vst3` 0.3.0's.
-- The headers come from Steinberg's own repository, at the same commit as before.
+- The headers come from Steinberg's own repository.
+- The bindings come from VST 3 SDK 3.8.1. It adds
+  `Vst::NoteOnOrchestralArticulation::IInfo`, `Vst::ITransportControl`, the
+  MIDI 2.0 note expression type IDs (`kMidi2AssignablePerNoteControllerStart`
+  and the rest) and `kStepCountContinuous` and `kStepCountToggle`.
+- Breaking: `Vst::Midi2Controller` has the fields `byte1` and `byte2`, as in
+  the 3.8.1 headers, and is 2 bytes. The 3.8.0 headers declared it with
+  bitfields, which the generator turned into four whole bytes, so the old
+  bindings didn't match the SDK's layout. Bits 0-6 of `byte1` hold the bank,
+  bit 7 is set for a registered controller, and bits 0-6 of `byte2` hold the
+  index.
 
 ## 0.3.0
 

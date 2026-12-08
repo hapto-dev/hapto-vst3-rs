@@ -12,7 +12,7 @@ It began as a copy of Micah Johnston's
 the `vst3` crate's 0.3.0 release, and keeps that history. Its API is the same
 as `vst3` 0.3.0's.
 
-The bindings come from VST 3 SDK 3.8.0. Its headers are in
+The bindings come from VST 3 SDK 3.8.1. Its headers are in
 `vst3sdk/pluginterfaces`, a submodule of Steinberg's
 [vst3_pluginterfaces](https://github.com/steinbergmedia/vst3_pluginterfaces).
 
