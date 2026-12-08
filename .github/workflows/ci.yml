@@ -1,18 +1,26 @@
 name: CI
 
+# A pull request runs once it is ready for review, never as a draft. A run can
+# also be started by hand on any branch.
 on:
-  push:
-    branches:
-      master
   pull_request:
-    branches:
-      master
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
-    name: Build and run tests
+    name: Build and run tests (${{ matrix.os }})
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     steps:
@@ -21,20 +29,28 @@ jobs:
           git config --global core.autocrlf false
           git config --global core.eol lf
       - name: Check out repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
       - name: Install libclang (Linux)
-        if: contains(matrix.os, 'ubuntu')
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install llvm-dev libclang-dev clang
-      - name: Install libclang (Windows)
-        if: contains(matrix.os, 'windows')
+      # Visual Studio's C++ library rejects a Clang older than the one Visual
+      # Studio ships, so the generator uses that one's libclang.
+      - name: Use Visual Studio's libclang (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          choco install llvm
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $llvm = "$vs\VC\Tools\Llvm\x64\bin"
+          & "$llvm\clang.exe" --version
+          "LIBCLANG_PATH=$llvm" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Build
         run: cargo build --workspace --examples
       - name: Run tests
