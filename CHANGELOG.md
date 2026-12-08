@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The crate is now `hapto-vst3`, maintained by Hapto in
+  [hapto-dev/hapto-vst3-rs](https://github.com/hapto-dev/hapto-vst3-rs). Its
+  API is the same as `vst3` 0.3.0's.
+- The headers come from Steinberg's own repository, at the same commit as before.
+
 ## 0.3.0
 
 - Generated bindings are now identical on Windows, macOS, and Linux:

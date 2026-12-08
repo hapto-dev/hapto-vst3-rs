@@ -1,11 +1,10 @@
 [package]
-name = "vst3"
-version = "0.3.0"
+name = "hapto-vst3"
+version = "0.4.0"
 authors = ["Micah Johnston <micahrjohnston@gmail.com>"]
 edition = "2021"
 description = "Rust bindings for the VST 3 API"
-documentation = "https://coupler.rs/vst3-rs/vst3/"
-repository = "https://github.com/coupler-rs/vst3-rs"
+repository = "https://github.com/hapto-dev/hapto-vst3-rs"
 license = "MIT OR Apache-2.0"
 exclude = ["/vst3sdk"]
 

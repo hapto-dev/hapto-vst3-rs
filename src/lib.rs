@@ -1,7 +1,7 @@
-//! The `vst3` crate provides Rust bindings for the VST 3 API, generated from the original C++
-//! headers. Abstractions are provided for manipulating COM objects and implementing COM interfaces
-//! from Rust. Beyond that, however, these bindings are unsafe, and no attempt is made to abstract
-//! over the VST 3 API itself.
+//! The `hapto-vst3` crate provides Rust bindings for the VST 3 API, generated from the original
+//! C++ headers. Abstractions are provided for manipulating COM objects and implementing COM
+//! interfaces from Rust. Beyond that, however, these bindings are unsafe, and no attempt is made to
+//! abstract over the VST 3 API itself.
 //!
 //! # Bindings
 //!
@@ -33,7 +33,7 @@
 //! [`ComWrapper`] smart pointer:
 //!
 //! ```
-//! # use vst3::{*, Steinberg::*};
+//! # use hapto_vst3::{*, Steinberg::*};
 //! struct MyClass;
 //!
 //! impl Class for MyClass {
