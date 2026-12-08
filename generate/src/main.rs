@@ -143,6 +143,8 @@ fn generate(
             ("Steinberg::Vst::LayerType::kPressedKnob", "crate::support::DefaultEnumType"),
             ("Steinberg::Vst::LayerType::kSwitch", "crate::support::DefaultEnumType"),
             ("Steinberg::Vst::LayerType::kSwitchKnob", "crate::support::DefaultEnumType"),
+            ("Steinberg::Vst::NoteOnOrchestralArticulation::ClassificationVariations::kNumClassifications", "crate::support::DefaultEnumType"),
+            ("Steinberg::Vst::NoteOnOrchestralArticulation::Variations::kNumSubClasses", "crate::support::DefaultEnumType"),
         ])
         .override_constant_values(&[
             ("Steinberg::kNoInterface", "crate::support::kNoInterface"),
